@@ -3,10 +3,10 @@
 This project is a clean and responsive CV website built using only HTML and CSS, without any JavaScript or frameworks.
 Mohib Ali 
 3l-0763
-##
-Technologies used
+## Technologies used
 Html ,Css
-#livelink 
+ 
+## LIVE LINK 
 https://l230763cv.vercel.app/
 
 ## Features
@@ -25,7 +25,7 @@ MohibAli34/CV
 │── README.md  
 
 ## How to Run
-Open index.html in any browser. Click "Toggle Mode" to switch themes.
+Open link in any browser. Click "Toggle Mode" to switch themes.
 
 ## Author
 Mohib Ali
