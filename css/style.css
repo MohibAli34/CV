@@ -1,0 +1,336 @@
+/* Simple, Clean CV Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --text-light: #555555;
+    --border-color: #dddddd;
+    --accent-color: #000000;
+    --container-width: 800px;
+}
+
+/* Dark Mode Variables */
+#theme-switch:checked~.cv-container {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --text-light: #ffffff;
+    /* Force "light" text to be white too for max visibility */
+    --border-color: #ffffff;
+    --accent-color: #ffffff;
+}
+
+/* Specific overrides for Dark Mode to guarantee visibility */
+#theme-switch:checked~.cv-container .name,
+#theme-switch:checked~.cv-container .section-title,
+#theme-switch:checked~.cv-container .role,
+#theme-switch:checked~.cv-container .degree,
+#theme-switch:checked~.cv-container .date,
+#theme-switch:checked~.cv-container .job-title,
+#theme-switch:checked~.cv-container .contact-bar,
+#theme-switch:checked~.cv-container .company,
+#theme-switch:checked~.cv-container .school,
+#theme-switch:checked~.cv-container .skills-list span,
+#theme-switch:checked~.cv-container li {
+    color: #ffffff !important;
+    border-color: #ffffff;
+}
+
+/* Ensure links are white in dark mode */
+#theme-switch:checked~.cv-container a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Dark Mode Button: White Box, Black Text */
+#theme-switch:checked~.cv-container .btn-print {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ffffff;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f0f0f0;
+    /* Outer background */
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+#theme-switch:checked~body {
+    background-color: #050505;
+}
+
+.theme-checkbox {
+    display: none;
+}
+
+/* Main CV Container - Looks like paper */
+.cv-container {
+    background-color: var(--bg-color);
+    max-width: var(--container-width);
+    margin: 40px auto;
+    padding: 60px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+}
+
+/* Header */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.job-title {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.contact-bar {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.contact-bar span {
+    margin-right: 10px;
+}
+
+.summary {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+
+/* Theme Toggle */
+.theme-toggle-label {
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+}
+
+.icon-sun,
+.icon-moon {
+    display: none;
+}
+
+/* Logic: Show Sun in Dark Mode (to switch to light), Moon in Light Mode */
+.icon-moon {
+    display: block;
+    color: #000;
+}
+
+#theme-switch:checked~.cv-container .icon-moon {
+    display: none;
+}
+
+#theme-switch:checked~.cv-container .icon-sun {
+    display: block;
+    color: #fff;
+}
+
+/* Sections */
+.cv-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+/* Jobs */
+.job-entry {
+    margin-bottom: 25px;
+}
+
+.job-head,
+.edu-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.company,
+.school {
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.job-responsibilities {
+    list-style-position: inside;
+    margin-left: 5px;
+    color: var(--text-light);
+}
+
+.job-responsibilities li {
+    margin-bottom: 5px;
+}
+
+/* Skills */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills-list span {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.actions {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.btn-print {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .cv-container {
+        padding: 20px;
+        margin: 0;
+        box-shadow: none;
+        width: 100%;
+        max-width: none;
+    }
+
+    .header-top {
+        flex-direction: row;
+        /* Keep toggle next to name */
+    }
+
+    .name {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- SIMPLE ANIMATIONS --- */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cv-header {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.cv-body {
+    /* distinct delay for a nice cascading effect */
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+/* Hover Effects */
+.skills-list span {
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+    cursor: default;
+}
+
+.skills-list span:hover {
+    transform: translateY(-3px);
+    border-color: var(--text-color);
+    background-color: var(--border-color);
+}
+
+.btn-print {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-print:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Toggle Rotation */
+.theme-toggle-label {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.theme-toggle-label:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+/* Job Entry Hover Highlight */
+.job-entry,
+.edu-entry {
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.job-entry:hover,
+.edu-entry:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    /* Subtle dark highlight for light mode */
+    border-left-color: var(--text-color);
+    transform: translateX(5px);
+}
+
+#theme-switch:checked~.cv-container .job-entry:hover,
+#theme-switch:checked~.cv-container .edu-entry:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Subtle white highlight for dark mode */
+}
