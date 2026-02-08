@@ -1,6 +1,13 @@
 # CV Website (HTML & CSS Only)
 
 This project is a clean and responsive CV website built using only HTML and CSS, without any JavaScript or frameworks.
+Mohib Ali 
+3l-0763
+##
+Technologies used
+Html ,Css
+#livelink 
+https://l230763cv.vercel.app/
 
 ## Features
 - Dark and Light mode using pure CSS
@@ -12,11 +19,9 @@ This project is a clean and responsive CV website built using only HTML and CSS,
 
 ## File Structure
 
-cv-repo-name  
+MohibAli34/CV  
 │── index.html  
-│── css/style.css  
-│── files/cv.pdf  
-│── images/profile.jpg  
+│── css/style.css 
 │── README.md  
 
 ## How to Run
