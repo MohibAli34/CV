@@ -320,6 +320,13 @@ body {
     transition: background-color 0.3s ease, transform 0.3s ease;
     border-left: 3px solid transparent;
 }
+.footer {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
 
 .job-entry:hover,
 .edu-entry:hover {
